@@ -1,0 +1,85 @@
+.artists-page {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.page-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.title-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: rgba(139, 92, 246, 0.12);
+    color: #a78bfa;
+    font-size: 23px;
+}
+
+.page-title h1 {
+    color: #f5f5f7;
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.page-title p {
+    color: #858599;
+    font-size: 13px;
+}
+
+.item-count {
+    color: #a78bfa;
+    background: rgba(139, 92, 246, 0.12);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.artists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 22px;
+}
+
+.empty-message,
+.error-message {
+    padding: 35px;
+    text-align: center;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #858599;
+}
+
+.error-message {
+    color: #f87171;
+}
+
+@media (max-width: 600px) {
+    .page-title h1 {
+        font-size: 19px;
+    }
+
+    .title-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .artists-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+}

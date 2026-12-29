@@ -1,6 +1,7 @@
+import Music from "../components/Music/Music";
 
 function MusicPage() {
-  return <div></div>;
+  return <Music />;
 }
 
 export default MusicPage;

@@ -88,7 +88,7 @@ function Singer() {
         {musics.length > 0 ? (
           <div className={styles["musics-grid"]}>
             {musics.map((music) => (
-              <MusicCard key={music.id} music={music} />
+              <MusicCard key={music.id} music={music} tracks={musics} />
             ))}
           </div>
         ) : (

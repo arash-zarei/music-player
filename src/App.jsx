@@ -1,11 +1,10 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./components/layout/Layout";
 import HomePage from "./pages/HomePage";
 import MusicsPage from "./pages/MusicsPage";
 import SingerPage from "./pages/SingerPage";
 import MusicPage from "./pages/MusicPage";
 import ArtistsPage from "./pages/ArtistsPage";
-
 
 function App() {
   return (
@@ -16,6 +15,7 @@ function App() {
         <Route path="/singers/artists" element={<ArtistsPage />} />
         <Route path="/music/:slug" element={<MusicPage />} />
         <Route path="/singers/:slug" element={<SingerPage />} />
+        <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </Layout>
   );

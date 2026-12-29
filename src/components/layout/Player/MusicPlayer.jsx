@@ -1,72 +1,54 @@
-import {
-  FiSkipBack,
-  FiSkipForward,
-  FiPlay,
-  FiHeart,
-  FiVolume2,
-  FiRepeat,
-  FiShuffle,
-  FiList,
-} from "react-icons/fi";
-
+import { FiMusic, FiAlertCircle } from "react-icons/fi";
+import PlayerControls from "./PlayerControls";
+import ProgressBar from "./ProgressBar";
+import VolumeControl from "./VolumeControl";
+import PlayQueue from "./PlayQueue";
 import styles from "./MusicPlayer.module.css";
+import usePlayer from "../../../hooks/usePlayer";
 
 function MusicPlayer() {
+  const { currentTrack, isLoading, error } = usePlayer();
+
+  if (!currentTrack) return null;
+
   return (
-    <div className={styles["player-container"]}>
-      <div className={styles["track-info"]}>
-        <div className={styles["track-cover"]}>
-          <FiPlay />
-        </div>
-        <div className={styles["track-details"]}>
-          <h4>هنوز آهنگی انتخاب نشده</h4>
-          <span>یک آهنگ برای پخش انتخاب کن</span>
-        </div>
-        <button
-          className={styles["favorite-button"]}
-          aria-label="افزودن به علاقه‌مندی‌ها"
-        >
-          <FiHeart />
-        </button>
-      </div>
-      <div className={styles["player-controls"]}>
-        <div className={styles["control-buttons"]}>
-          <button aria-label="پخش تصادفی">
-            <FiShuffle />
-          </button>
-          <button aria-label="آهنگ قبلی">
-            <FiSkipForward />
-          </button>
-          <button className={styles["play-button"]} aria-label="پخش">
-            <FiPlay />
-          </button>
-          <button aria-label="آهنگ بعدی">
-            <FiSkipBack />
-          </button>
-          <button aria-label="تکرار">
-            <FiRepeat />
-          </button>
-        </div>
-        <div className={styles["progress-container"]}>
-          <span>۰:۰۰</span>
-          <div className={styles["progress-bar"]}>
-            <div className={styles["progress-fill"]} />
+    <footer className={styles["music-player"]}>
+      <div className={styles["player-content"]}>
+        <div className={styles["track-section"]}>
+          <div className={styles["track-cover"]}>
+            {currentTrack.coverPhoto?.url ? (
+              <img src={currentTrack.coverPhoto.url} alt={currentTrack.name} />
+            ) : (
+              <FiMusic />
+            )}
           </div>
-          <span>۰:۰۰</span>
+          <div className={styles["track-info"]}>
+            <h4 title={currentTrack.name}>{currentTrack.name}</h4>
+
+            <p>{currentTrack.artist?.name || "خواننده نامشخص"}</p>
+          </div>
+        </div>
+        <div className={styles["main-section"]}>
+          <PlayerControls />
+
+          <ProgressBar />
+        </div>
+        <div className={styles["actions-section"]}>
+          <VolumeControl />
+
+          <div className={styles["queue-section"]}>
+            <PlayQueue />
+          </div>
         </div>
       </div>
-      <div className={styles["player-options"]}>
-        <button aria-label="لیست پخش">
-          <FiList />
-        </button>
-        <button aria-label="صدا">
-          <FiVolume2 />
-        </button>
-        <div className={styles["volume-bar"]}>
-          <div />
+      {error && (
+        <div className={styles["player-error"]}>
+          <FiAlertCircle />
+          <span>{error}</span>
         </div>
-      </div>
-    </div>
+      )}
+      {isLoading && <div className={styles["loading-line"]} />}
+    </footer>
   );
 }
 

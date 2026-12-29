@@ -64,6 +64,9 @@ const GET_ARTIST = gql`
         coverPhoto {
           url
         }
+        file {
+          url
+        }
       }
       description {
         html

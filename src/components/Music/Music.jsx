@@ -106,7 +106,7 @@ function Music() {
           </div>
           <div className={styles["related-grid"]}>
             {relatedMusics.map((item) => (
-              <MusicCard key={item.id} music={item} />
+              <MusicCard key={item.id} music={item} tracks={relatedMusics} />
             ))}
           </div>
         </section>

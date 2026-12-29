@@ -30,7 +30,7 @@ const GET_LIMIT_MUSIC = gql`
   }
 `;
 
-const GET_ALL_MISICS = gql`
+const GET_ALL_MUSICS = gql`
   query {
     musics(first: 50) {
       id
@@ -109,7 +109,7 @@ const GET_MUSIC_DATA = gql`
 export {
   GET_ARTISTS,
   GET_LIMIT_MUSIC,
-  GET_ALL_MISICS,
+  GET_ALL_MUSICS,
   GET_ARTIST,
   GET_MUSIC_DATA,
 };

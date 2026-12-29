@@ -1,12 +1,13 @@
-import { BrowserRouter } from "react-router-dom";
-import AppRoutes from "./routes";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import App from "./App.jsx";
+import ApolloProvider from "./app/providers/ApolloProvider";
+import { BrowserRouter } from "react-router";
 
-function App() {
-  return (
+createRoot(document.getElementById("root")).render(
+  <ApolloProvider>
     <BrowserRouter>
-      <AppRoutes />
+      <App />
     </BrowserRouter>
-  );
-}
-
-export default App;
+  </ApolloProvider>,
+);

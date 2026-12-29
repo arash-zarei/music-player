@@ -1,0 +1,179 @@
+.home {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 55px;
+}
+
+.section {
+    width: 100%;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.section-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: rgba(139, 92, 246, 0.12);
+    color: #a78bfa;
+    font-size: 21px;
+}
+
+.section-heading h2 {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.section-heading p {
+    margin-top: 6px;
+    color: #858599;
+    font-size: 12px;
+}
+
+.section-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.item-count {
+    padding: 8px 13px;
+    border-radius: 9px;
+    background: rgba(139, 92, 246, 0.1);
+    color: #a78bfa;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.view-all {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #a78bfa;
+    font-size: 12px;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.view-all:hover {
+    color: #c4b5fd;
+}
+
+.view-all svg {
+    font-size: 15px;
+    transition: transform 0.2s ease;
+}
+
+.view-all:hover svg {
+    transform: translateX(-3px);
+}
+
+.artists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 20px;
+}
+
+.musics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.empty-message {
+    width: 100%;
+    padding: 35px 20px;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    color: #858599;
+    text-align: center;
+    font-size: 13px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.error-message {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #f87171;
+    text-align: center;
+}
+
+.error-message svg {
+    font-size: 35px;
+}
+
+.error-message p {
+    color: #eee;
+    font-size: 15px;
+}
+
+.error-message span {
+    color: #858599;
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    .home {
+        gap: 40px;
+    }
+
+    .section-header {
+        align-items: flex-start;
+    }
+
+    .section-heading h2 {
+        font-size: 17px;
+    }
+
+    .section-actions {
+        gap: 10px;
+    }
+
+    .artists-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .musics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .section-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .artists-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

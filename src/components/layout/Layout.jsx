@@ -2,7 +2,7 @@ import { useState } from "react";
 import styles from "./Layout.module.css";
 import Sidebar from "./Sidebar/Sidebar";
 import Header from "./Header/Header";
-import MusicPlayer from "./player/MusicPlayer";
+import MusicPlayer from "./Player/MusicPlayer";
 
 function Layout({ children }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);

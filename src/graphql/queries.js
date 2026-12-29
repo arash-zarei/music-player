@@ -86,6 +86,9 @@ const GET_MUSIC_DATA = gql`
       lyrics {
         html
       }
+      file {
+        url
+      }
       artist {
         name
         slug

@@ -195,6 +195,46 @@
     font-size: 14px;
 }
 
+
+.play-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 160px;
+    padding: 14px 25px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(139, 92, 246, 0.25);
+    transition: all 0.25s ease;
+}
+
+.play-button svg {
+    font-size: 19px;
+}
+
+.play-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(139, 92, 246, 0.4);
+}
+
+.play-button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.play-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
 /* Responsive */
 
 @media (max-width: 700px) {

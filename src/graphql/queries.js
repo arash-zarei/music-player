@@ -67,6 +67,9 @@ const GET_ARTIST = gql`
         file {
           url
         }
+        artist {
+          name
+        }
       }
       description {
         html

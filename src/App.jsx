@@ -5,10 +5,12 @@ import MusicsPage from "./pages/MusicsPage";
 import SingerPage from "./pages/SingerPage";
 import MusicPage from "./pages/MusicPage";
 import ArtistsPage from "./pages/ArtistsPage";
+import ScrollToTop from "./components/shared/ScrollToTop/ScrollToTop";
 
 function App() {
   return (
     <Layout>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/musics" element={<MusicsPage />} />
